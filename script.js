@@ -4,14 +4,18 @@ const PHONE = "79956537367"; // contact phone number
 // Edit price, unit and names here. For a real photo, put it in the images
 // folder and set image: "images/yourfile.jpg". Empty = drawn jar.
 const PRODUCTS = [
-  { type: "oil", en: "Groundnut oil", te: "వేరుశనగ నూనె", unit: "1 L", price: 280, color: "#e3a008", image: "" },
-  { type: "oil", en: "Sesame oil", te: "నువ్వుల నూనె", unit: "1 L", price: 420, color: "#92400e", image: "" },
-  { type: "oil", en: "Coconut oil", te: "కొబ్బరి నూనె", unit: "1 L", price: 380, color: "#d9d3b0", image: "" },
-  { type: "oil", en: "Castor oil", te: "ఆముదం నూనె", unit: "1 L", price: 340, color: "#a16207", image: "" },
-  { type: "pickle", en: "Mango avakaya", te: "మామిడి ఆవకాయ", unit: "500 g", price: 250, color: "#c2410c", image: "" },
-  { type: "pickle", en: "Gongura pickle", te: "గోంగూర పచ్చడి", unit: "500 g", price: 220, color: "#3f6212", image: "" },
-  { type: "pickle", en: "Tomato pickle", te: "టమాటా పచ్చడి", unit: "500 g", price: 200, color: "#b91c1c", image: "" },
-  { type: "pickle", en: "Lemon pickle", te: "నిమ్మకాయ పచ్చడి", unit: "500 g", price: 180, color: "#ca8a04", image: "" }
+  { type: "oil", en: "Groundnut oil", te: "వేరుశనగ నూనె", unit: "1 L", price: 280, color: "#e3a008", image: "images/oil-bottle.png" },
+  { type: "oil", en: "Sesame oil", te: "నువ్వుల నూనె", unit: "1 L", price: 420, color: "#92400e", image: "images/oil-bottle.png" },
+  { type: "oil", en: "Coconut oil", te: "కొబ్బరి నూనె", unit: "1 L", price: 380, color: "#d9d3b0", image: "images/coconut-oil.jpg" },
+  { type: "oil", en: "Castor oil", te: "ఆముదం నూనె", unit: "1 L", price: 340, color: "#c99b38", image: "" },
+  { type: "pickle", en: "Mango avakaya", te: "మామిడి ఆవకాయ", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#c2410c", image: "images/avakaya.jpg" },
+  { type: "pickle", en: "Gongura pickle", te: "గోంగూర పచ్చడి", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#3f6212", image: "images/gongura-pickle.jpg" },
+  { type: "pickle", en: "Tomato pickle", te: "టమాటా పచ్చడి", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#b91c1c", image: "images/tomato-pickle.jpg" },
+  { type: "pickle", en: "Lemon pickle", te: "నిమ్మకాయ పచ్చడి", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#ca8a04", image: "images/tomato-pickle.jpg" },
+  { type: "pickle", en: "Red chilli pickle", te: "పండు మిరపకాయ పచ్చడి", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#b91c1c", image: "images/tomato-pickle.jpg" },
+  { type: "pickle", en: "Amla pickle", te: "ఉసిరికాయ పచ్చడి", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#65a30d", image: "images/tomato-pickle.jpg" },
+  { type: "pickle", en: "Ginger pickle", te: "అల్లం పచ్చడి", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#92400e", image: "images/tomato-pickle.jpg" },
+  { type: "pickle", en: "Garlic pickle", te: "వెల్లుల్లి పచ్చడి", prices: [{ unit: "500 g", price: 200 }, { unit: "1 kg", price: 400 }], color: "#c2410c", image: "images/tomato-pickle.jpg" }
 ];
 const CATEGORIES = [
   { type: "oil", en: "Traditional Oils", te: "సాంప్రదాయ నూనెలు" },
@@ -25,22 +29,16 @@ const PROCESS_STEPS = {
     { en: "1. Select seeds or coconuts", te: "1. గింజలు లేదా కొబ్బరిని ఎంచుకోవడం", image: "" },
     { en: "2. Clean raw materials", te: "2. ముడి పదార్థాలను శుభ్రం చేయడం", image: "" },
     { en: "3. Cold-press extraction", te: "3. గానుగ ద్వారా నూనె తీయడం", image: "" },
-    { en: "4. Filter the oil", te: "4. నూనెను వడపోయడం", image: "" },
-    { en: "5. Check quality", te: "5. నాణ్యతను తనిఖీ చేయడం", image: "" },
-    { en: "6. Bottle it", te: "6. సీసాలలో నింపడం", image: "" }
+    { en: "4. Filter & bottle the oil", te: "4. వడపోసి సీసాలలో నింపడం", image: "" }
   ],
   pickle: [
     { en: "1. Choose fresh ingredients", te: "1. తాజా పదార్థాలను ఎంచుకోవడం", image: "" },
     { en: "2. Wash and dry them", te: "2. శుభ్రంగా కడిగి ఆరబెట్టడం", image: "" },
-    { en: "3. Roast and grind spices", te: "3. మసాలాలు వేయించి దంచడం", image: "" },
-    { en: "4. Mix with cold-pressed oil", te: "4. గానుగ నూనెతో కలపడం", image: "" },
-    { en: "5. Rest and check taste", te: "5. ఊరబెట్టి రుచిని చూడటం", image: "" },
-    { en: "6. Fill into jars and pack", te: "6. జాడీలలో నింపి ప్యాక్ చేయడం", image: "" }
+    { en: "3. Grind spices & mix oil", te: "3. మసాలాలు దంచి నూనె కలపడం", image: "" },
+    { en: "4. Rest & pack in jars", te: "4. ఊరబెట్టి జాడీలలో ప్యాక్ చేయడం", image: "" }
   ]
 };
 
-// Gallery: add these photos to the images folder to replace the drawings.
-const GALLERY = ["images/photo1.jpg", "images/photo2.jpg", "images/photo3.jpg", "images/photo4.jpg"];
 // ==================================
 
 const $ = id => document.getElementById(id);
@@ -49,10 +47,23 @@ const validPhone = /^[6-9]\d{9}$/.test(PHONE);
 const t = (en, te) => (lang === "en" ? en : te);
 
 function art(p) {
-  const shape = p.type === "oil"
-    ? `<rect x="38" y="4" width="24" height="16" fill="#1f4d2b"/><path d="M40 20h20v20q20 10 20 30v48H20V70q0-20 20-30z" fill="${p.color}"/>`
-    : `<rect x="26" y="20" width="48" height="16" fill="#a3241c"/><rect x="16" y="36" width="68" height="82" rx="14" fill="${p.color}"/>`;
-  return `<svg viewBox="0 0 100 120" aria-hidden="true">${shape}<rect x="28" y="66" width="44" height="28" fill="#fbfdf4"/><circle cx="50" cy="80" r="8" fill="${p.color}"/></svg>`;
+  if (p.type === "oil") {
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="41" y="10" width="18" height="10" rx="2" fill="#c79e6d"/>
+      <rect x="40" y="20" width="20" height="14" fill="#e8ecef"/>
+      <path d="M40 34h20q15 6 15 20v30a8 8 0 0 1-8 8H33a8 8 0 0 1-8-8V54q0-14 15-20z" fill="${p.color}" opacity=".9"/>
+      <path d="M31 54q0-9 10-14v44a4 4 0 0 1-4-4V54z" fill="#fff" opacity=".28"/>
+      <ellipse cx="50" cy="89" rx="20" ry="3" fill="#000" opacity=".1"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="50" cy="88" rx="30" ry="5" fill="#000" opacity=".12"/>
+    <path d="M22 46c0-6 5-10 10-12h36c5 2 10 6 10 12v28c0 10-12 16-28 16s-28-6-28-16z" fill="#ede4d2" stroke="#8a5a32" stroke-width="2"/>
+    <path d="M22 46h56v12c-14 6-42 6-56 0z" fill="#9a6332"/>
+    <ellipse cx="50" cy="34" rx="24" ry="11" fill="#ede4d2" stroke="#8a5a32" stroke-width="2.5"/>
+    <ellipse cx="50" cy="34" rx="18" ry="7.5" fill="${p.color}"/>
+    <ellipse cx="44" cy="32" rx="6" ry="2.5" fill="#fff" opacity=".25"/>
+  </svg>`;
 }
 
 function renderProducts() {
@@ -61,15 +72,21 @@ function renderProducts() {
     const allItems = PRODUCTS.filter(p => p.type === cat.type);
     const hasMore = cat.type === "pickle" && allItems.length > PICKLE_PREVIEW;
     const shownItems = (hasMore && !showAllPickles) ? allItems.slice(0, PICKLE_PREVIEW) : allItems;
-    const cards = shownItems.map(p => `
+    const cards = shownItems.map(p => {
+      const priceHtml = p.prices
+        ? `<div class="price-list">${p.prices.map(pr => `<div class="price-row"><span>${pr.unit}</span><b>₹${pr.price}</b></div>`).join("")}</div>`
+        : `<p>${p.unit}</p><div class="price"><b>₹${p.price}</b></div>`;
+      return `
       <article class="item">
-        ${p.image ? `<img src="${p.image}" alt="${t(p.en, p.te)}">` : art(p)}
+        <div class="item-media">
+          ${p.image ? `<img src="${p.image}" alt="${t(p.en, p.te)}">` : art(p)}
+        </div>
         <div>
           <h3>${t(p.en, p.te)}</h3>
-          <p>${p.unit}</p>
-          <div class="price"><b>₹${p.price}</b></div>
+          ${priceHtml}
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
     const moreBtn = hasMore ? `
       <div class="view-more-wrap">
         <button type="button" class="view-more-btn" id="togglePickles" aria-expanded="${showAllPickles}">
@@ -139,16 +156,6 @@ document.addEventListener("click", e => {
   if (b.id === "lang") setLanguage(t("te", "en"));
 });
 
-GALLERY.forEach((src, n) => {
-  const figure = document.createElement("figure"), img = new Image();
-  img.alt = "Subbalamma Oil & Floor Mill photo " + (n + 1);
-  img.dataset.altEn = "Subbalamma Oil & Floor Mill photo " + (n + 1);
-  img.dataset.altTe = "సుబ్బలమ్మ ఆయిల్ & పిండి మిల్లు చిత్రం " + (n + 1);
-  img.onerror = () => figure.innerHTML = art(PRODUCTS[[0, 1, 4, 5][n % 4]]);
-  img.src = src;
-  figure.append(img);
-  $("photos").append(figure);
-});
 window.addEventListener("resize", syncHeaderOffset);
 $("phone").textContent = PHONE;
 if (validPhone) $("phone").href = "tel:+91" + PHONE;

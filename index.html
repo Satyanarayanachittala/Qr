@@ -17,17 +17,17 @@
   <nav id="nav">
     <a href="#menu" data-en="Products" data-te="ఉత్పత్తులు">Products</a>
     <a href="#process" data-en="How we make it" data-te="తయారీ విధానం">How we make it</a>
-    <a href="#gallery" data-en="Gallery" data-te="చిత్రాలు">Gallery</a>
     <a href="#contact" data-en="Contact" data-te="సంప్రదించండి">Contact</a>
   </nav>
   <button id="lang" type="button">తెలుగు</button>
 </header>
 <main>
   <section class="hero" id="home">
-    <div>
+    <div class="hero-copy">
+      <span class="hero-badge" data-en="Pure Wood-Pressed • Homemade" data-te="స్వచ్ఛమైన గానుగ • ఇంట్లో తయారీ">Pure Wood-Pressed • Homemade</span>
       <h1 data-en="Andhra pickles and oils from Konaseema" data-te="కోనసీమ నుండి ఆంధ్ర పచ్చళ్ళు, నూనెలు">Andhra pickles and oils from Konaseema</h1>
       <p data-en="Fresh homemade pickles and pure wood-pressed oils." data-te="తాజా ఇంట్లో చేసిన పచ్చళ్ళు, స్వచ్ఛమైన గానుగ నూనెలు.">Fresh homemade pickles and pure wood-pressed oils.</p>
-      <a class="btn" href="#menu" data-en="See the menu" data-te="మెనూ చూడండి">See the menu</a>
+      <a class="btn hero-btn" href="#menu" data-en="See the menu" data-te="మెనూ చూడండి">See the menu</a>
     </div>
     <div id="heroArt" class="shelf">
       <img src="images/oil-press.png" alt="Wood-pressed oil extraction machine" data-alt-en="Wood-pressed oil extraction machine" data-alt-te="గానుగ నూనె తీసే యంత్రం">
@@ -36,6 +36,7 @@
 
   <section id="menu" class="menu-section">
     <h2 data-en="Our Menu Card" data-te="మా మెనూ కార్డ్">Our Menu Card</h2>
+    <div class="ornament" aria-hidden="true"><span></span></div>
     <div class="filters">
       <button type="button" data-filter="all" aria-pressed="true" data-en="All" data-te="అన్నీ">All</button>
       <button type="button" data-filter="oil" aria-pressed="false" data-en="Traditional Oils" data-te="సాంప్రదాయ నూనెలు">Traditional Oils</button>
@@ -53,15 +54,13 @@
     <div id="processSteps" class="process-grid"></div>
   </section>
 
-  <section id="gallery">
-    <h2 data-en="Gallery" data-te="చిత్రాలు">Gallery</h2>
-    <div id="photos" class="photos"></div>
-  </section>
-
   <section id="contact">
     <h2 data-en="Contact us" data-te="మమ్మల్ని సంప్రదించండి">Contact us</h2>
-    <p data-en="Amalapuram, Andhra Pradesh" data-te="అమలాపురం, ఆంధ్రప్రదేశ్">Amalapuram, Andhra Pradesh</p>
-    <p><span data-en="Phone" data-te="ఫోన్">Phone</span>: <a id="phone"></a></p>
+    <blockquote class="contact-quote" data-en="“Want to buy our pure oils or homemade pickles? Call us directly to place your order!”" data-te="“మా స్వచ్ఛమైన గానుగ నూనెలు లేదా ఇంట్లో చేసిన పచ్చళ్ళు కొనాలనుకుంటున్నారా? ఆర్డర్ చేయడానికి నేరుగా మాకు కాల్ చేయండి!”">“Want to buy our pure oils or homemade pickles? Call us directly to place your order!”</blockquote>
+    <div class="contact-card">
+      <p class="contact-line"><span class="contact-icon" aria-hidden="true">📍</span> <span><span data-en="Puliya Ramalayam Street, Opposite Amma Tiffins" data-te="పులియ రామాలయం వీధి, అమ్మ టిఫిన్స్ ఎదురుగా">Puliya Ramalayam Street, Opposite Amma Tiffins</span><br><span data-en="Amalapuram, Andhra Pradesh" data-te="అమలాపురం, ఆంధ్రప్రదేశ్">Amalapuram, Andhra Pradesh</span></span></p>
+      <p class="contact-line"><span class="contact-icon" aria-hidden="true">📞</span> <span><span data-en="Phone" data-te="ఫోన్">Phone</span>: <a id="phone"></a></span></p>
+    </div>
   </section>
 </main>
 <footer>© <span id="year"></span> <span data-en="Subbalamma Oil & Floor Mill" data-te="సుబ్బలమ్మ ఆయిల్ & పిండి మిల్లు">Subbalamma Oil &amp; Floor Mill</span></footer>
