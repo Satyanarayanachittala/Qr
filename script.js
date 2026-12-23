@@ -104,7 +104,12 @@ function syncHeaderOffset() {
 function setLanguage(next) {
   lang = next;
   document.documentElement.lang = lang;
+  document.title = t(
+    "Subbalamma Oil & Floor Mill | Andhra Pickles and Oils, Konaseema",
+    "సుబ్బలమ్మ ఆయిల్ & పిండి మిల్లు | కోనసీమ ఆంధ్ర పచ్చళ్ళు, నూనెలు"
+  );
   document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset[lang]);
+  document.querySelectorAll("[data-alt-en]").forEach(el => el.alt = el.dataset[lang === "en" ? "altEn" : "altTe"]);
   $("lang").textContent = t("తెలుగు", "English");
   renderProducts();
   renderProcess();
@@ -137,6 +142,8 @@ document.addEventListener("click", e => {
 GALLERY.forEach((src, n) => {
   const figure = document.createElement("figure"), img = new Image();
   img.alt = "Subbalamma Oil & Floor Mill photo " + (n + 1);
+  img.dataset.altEn = "Subbalamma Oil & Floor Mill photo " + (n + 1);
+  img.dataset.altTe = "సుబ్బలమ్మ ఆయిల్ & పిండి మిల్లు చిత్రం " + (n + 1);
   img.onerror = () => figure.innerHTML = art(PRODUCTS[[0, 1, 4, 5][n % 4]]);
   img.src = src;
   figure.append(img);
