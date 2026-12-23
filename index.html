@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subbalamma Oil | Andhra Pickles and Oils, Amalapuram</title>
+<link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Serif+Telugu:wght@600;700&family=Playfair+Display:wght@600;700&family=Ramabhadra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" data-en="Subbalamma Oil" data-te="సుబ్బలమ్మ ఆయిల్">Subbalamma Oil</a>
+  <button id="navBtn" aria-expanded="false" aria-controls="nav">☰ <span data-en="Menu" data-te="మెనూ">Menu</span></button>
+  <nav id="nav">
+    <a href="#menu" data-en="Products" data-te="ఉత్పత్తులు">Products</a>
+    <a href="#process" data-en="How we make it" data-te="తయారీ విధానం">How we make it</a>
+    <a href="#gallery" data-en="Gallery" data-te="చిత్రాలు">Gallery</a>
+    <a href="#contact" data-en="Contact" data-te="సంప్రదించండి">Contact</a>
+  </nav>
+  <button id="lang" type="button">తెలుగు</button>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div>
+      <h1 data-en="Andhra pickles and oils from Konaseema" data-te="కోనసీమ నుండి ఆంధ్ర పచ్చళ్ళు, నూనెలు">Andhra pickles and oils from Amalapuram</h1>
+      <p data-en="Fresh homemade pickles and pure wood-pressed oils." data-te="తాజా ఇంట్లో చేసిన పచ్చళ్ళు, స్వచ్ఛమైన గానుగ నూనెలు.">Fresh homemade pickles and pure wood-pressed oils.</p>
+      <a class="btn" href="#menu" data-en="See the menu" data-te="మెనూ చూడండి">See the menu</a>
+    </div>
+    <div id="heroArt" class="shelf">
+      <img src="images/oil-press.png" alt="Wood-pressed oil extraction machine">
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <h2 data-en="Our Menu Card" data-te="మా మెనూ కార్డ్">Our Menu Card</h2>
+    <div class="filters">
+      <button type="button" data-filter="all" aria-pressed="true" data-en="All" data-te="అన్నీ">All</button>
+      <button type="button" data-filter="oil" aria-pressed="false" data-en="Traditional Oils" data-te="సాంప్రదాయ నూనెలు">Traditional Oils</button>
+      <button type="button" data-filter="pickle" aria-pressed="false" data-en="Homemade Pickles" data-te="ఇంట్లో చేసిన పచ్చళ్ళు">Homemade Pickles</button>
+    </div>
+    <div id="products"></div>
+  </section>
+
+  <section id="process" class="process-section">
+    <h2 data-en="How We Prepare Our Products" data-te="మా ఉత్పత్తులను ఎలా తయారు చేస్తాము">How We Prepare Our Products</h2>
+    <div class="process-filters">
+      <button type="button" data-process="oil" aria-pressed="true" data-en="Traditional Oils" data-te="సాంప్రదాయ నూనెలు">Traditional Oils</button>
+      <button type="button" data-process="pickle" aria-pressed="false" data-en="Homemade Pickles" data-te="ఇంట్లో చేసిన పచ్చళ్ళు">Homemade Pickles</button>
+    </div>
+    <div id="processSteps" class="process-grid"></div>
+  </section>
+
+  <section id="gallery">
+    <h2 data-en="Gallery" data-te="చిత్రాలు">Gallery</h2>
+    <div id="photos" class="photos"></div>
+  </section>
+
+  <section id="contact">
+    <h2 data-en="Contact us" data-te="మమ్మల్ని సంప్రదించండి">Contact us</h2>
+    <p data-en="Amalapuram, Andhra Pradesh" data-te="అమలాపురం, ఆంధ్రప్రదేశ్">Amalapuram, Andhra Pradesh</p>
+    <p><span data-en="Phone" data-te="ఫోన్">Phone</span>: <a id="phone"></a></p>
+  </section>
+</main>
+<footer>© <span id="year"></span> Subbalamma Oil</footer>
+<script src="script.js"></script>
+</body>
+</html>
