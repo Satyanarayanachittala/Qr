@@ -136,7 +136,7 @@ document.addEventListener("click", e => {
 
 GALLERY.forEach((src, n) => {
   const figure = document.createElement("figure"), img = new Image();
-  img.alt = "Subbalamma Oil photo " + (n + 1);
+  img.alt = "Subbalamma Oil & Floor Mill photo " + (n + 1);
   img.onerror = () => figure.innerHTML = art(PRODUCTS[[0, 1, 4, 5][n % 4]]);
   img.src = src;
   figure.append(img);
